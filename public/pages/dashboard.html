@@ -625,20 +625,20 @@ tr:hover td{background:rgba(245,240,232,0.5)}
     </div>
     <nav class="sidebar-nav">
       <div class="nav-section-label">Main</div>
-      <a href="dashboard.html" class="active"><span class="nav-icon">&#9642;</span> Dashboard</a>
-      <a href="products.html"><span class="nav-icon">&#9642;</span> Marketplace</a>
-      <a href="orders.html"><span class="nav-icon">&#9642;</span> My Orders</a>
-      <a href="tracking.html"><span class="nav-icon">&#9642;</span> Delivery Tracking</a>
+      <a href="/dashboard.html" class="active"><span class="nav-icon">&#9642;</span> Dashboard</a>
+      <a href="/products.html"><span class="nav-icon">&#9642;</span> Marketplace</a>
+      <a href="/orders.html"><span class="nav-icon">&#9642;</span> My Orders</a>
+      <a href="/tracking.html"><span class="nav-icon">&#9642;</span> Delivery Tracking</a>
       <div class="nav-section-label">Manage</div>
-      <a href="#"><span class="nav-icon">&#9642;</span> My Listings</a>
-      <a href="#"><span class="nav-icon">&#9642;</span> Reviews</a>
-      <a href="#"><span class="nav-icon">&#9642;</span> Messages</a>
+      <a href="/listings.html"><span class="nav-icon">&#9642;</span> My Listings</a>
+      <a href="/reviews.html"><span class="nav-icon">&#9642;</span> Reviews</a>
+      <a href="/messages.html"><span class="nav-icon">&#9642;</span> Messages</a>
       <div class="nav-section-label">Account</div>
-      <a href="#"><span class="nav-icon">&#9642;</span> Profile</a>
-      <a href="#"><span class="nav-icon">&#9642;</span> Settings</a>
+      <a href="/dashboard.html"><span class="nav-icon">&#9642;</span> Profile</a>
+      <a href="/dashboard.html"><span class="nav-icon">&#9642;</span> Settings</a>
     </nav>
     <div class="sidebar-bottom">
-      <a href="login.html" style="display:flex;align-items:center;gap:10px;color:rgba(245,240,232,0.5);font-size:0.85rem;padding:10px 12px;border-radius:var(--radius)">
+      <a href="/login.html" style="display:flex;align-items:center;gap:10px;color:rgba(245,240,232,0.5);font-size:0.85rem;padding:10px 12px;border-radius:var(--radius)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         Sign Out
       </a>
@@ -745,8 +745,8 @@ tr:hover td{background:rgba(245,240,232,0.5)}
             <button class="btn btn-primary btn-pulse" onclick="document.getElementById('addProductModal').classList.add('open')" style="justify-content:center">
               + Add New Listing
             </button>
-            <a href="orders.html" class="btn btn-outline" style="justify-content:center">View All Orders</a>
-            <a href="tracking.html" class="btn btn-outline" style="justify-content:center">Track Delivery</a>
+            <a href="/orders.html" class="btn btn-outline" style="justify-content:center">View All Orders</a>
+            <a href="/tracking.html" class="btn btn-outline" style="justify-content:center">Track Delivery</a>
             <button class="btn btn-ghost" style="justify-content:center">Export Report</button>
           </div>
         </div>
@@ -756,7 +756,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
       <div class="card mb-24">
         <div class="card-header">
           <h3>Recent Orders</h3>
-          <a href="orders.html" style="font-size:0.85rem;color:var(--olive)">View all →</a>
+          <a href="/orders.html" style="font-size:0.85rem;color:var(--olive)">View all →</a>
         </div>
         <div class="table-wrapper">
           <table>
@@ -838,6 +838,14 @@ tr:hover td{background:rgba(245,240,232,0.5)}
 
 <script src="../js/api/api.js"></script>
 <script>
+function openAddListing() {
+  const user = getUser();
+  if (!user || user.role !== 'farmer') {
+    showToast('Only farmers can add listings. Login as farmer@test.com / password123', 'error');
+    return;
+  }
+  document.getElementById('addProductModal').classList.add('open');
+}
 function toggleNotif(){
   document.getElementById('notifPanel').classList.toggle('open');
 }
@@ -867,7 +875,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (user.role === 'farmer') {
     try {
       const res = await Products.myListings();
-      const products = res.rows || [];
+      const products = getItems(res);
       document.getElementById('statListings').textContent = products.length;
       listingsTbody.innerHTML = products.length ? products.map(p => `
         <tr>
@@ -896,7 +904,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const ordersTbody = document.getElementById('ordersTableBody');
   try {
     const res = await Orders.list();
-    const orders = res.rows || [];
+    const orders = getItems(res);
     const pending = orders.filter(o => o.status === 'pending').length;
     const revenue = orders.reduce((sum, o) => sum + Number(o.totalPrice || 0), 0);
     document.getElementById('statPending').textContent = pending;
@@ -918,7 +926,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // Add product
+  const addProductModal = document.getElementById('addProductModal');
+  if (user.role !== 'farmer') {
+    // Hide Add Listing buttons for non-farmers
+    document.querySelectorAll('[onclick*="addProductModal"]').forEach(btn => btn.style.display = 'none');
+    const listingsTbody = document.getElementById('listingsTableBody');
+    if (listingsTbody) listingsTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--text-light)">Only farmers can manage listings. <a href="/products.html" style="color:var(--olive)">Browse products →</a></td></tr>';
+  }
+
   document.querySelector('#addProductModal .btn-primary').addEventListener('click', async () => {
+    if (user.role !== 'farmer') { showToast('Only farmers can add listings. Please login as a farmer.', 'error'); return; }
     const inputs = document.querySelectorAll('#addProductModal .form-input');
     const name = inputs[0].value.trim();
     const price = parseFloat(inputs[1].value);

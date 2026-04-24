@@ -6,17 +6,24 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(express.json());
-app.use(express.urlencoded({extended:true}))
+app.use(express.urlencoded({ extended: true }));
 
-app.use(express.static('public'));
+// Serve static files (css, js, images)
+app.use(express.static(path.join(__dirname, 'public')));
 
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "public", "pages", "index.html"));
+// Serve each page at its short URL
+const pages = ['index','login','register','dashboard','products','orders','tracking','admin','listings','reviews','messages'];
+pages.forEach(page => {
+  app.get(`/${page}.html`, (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'pages', `${page}.html`));
+  });
 });
 
-app.listen(
-    PORT, () =>{
-    console.log(`your frontend is running on http://localhost:${PORT}`)
-    }
-)
+// Root → landing page
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'pages', 'index.html'));
+});
 
+app.listen(PORT, () => {
+  console.log(`Frontend running on http://localhost:${PORT}`);
+});

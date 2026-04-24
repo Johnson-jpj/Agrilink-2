@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Admin Panel — AgriLink Rwanda</title>
+<title>Admin Panel â€” AgriLink Rwanda</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 /* =====================================================
-   AgriLink Rwanda — Global Stylesheet v2
-   Muted greens · olives · sages · creams
-   + Real photos · Glow buttons · Notifications
+   AgriLink Rwanda â€” Global Stylesheet v2
+   Muted greens Â· olives Â· sages Â· creams
+   + Real photos Â· Glow buttons Â· Notifications
    ===================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
 
@@ -265,7 +265,7 @@ input,textarea,select,button{font-family:inherit}
 .role-card h3{font-family:var(--font-display);font-size:1.4rem;color:var(--forest);margin-bottom:14px}
 .role-card ul{text-align:left;margin-bottom:22px;display:flex;flex-direction:column;gap:8px}
 .role-card ul li{font-size:0.87rem;color:var(--text-mid);padding-left:20px;position:relative}
-.role-card ul li::before{content:'✓';position:absolute;left:0;color:var(--sage-mid);font-weight:600}
+.role-card ul li::before{content:'âœ“';position:absolute;left:0;color:var(--sage-mid);font-weight:600}
 
 /* CTA */
 .cta-banner{background:var(--forest);padding:80px 24px}
@@ -620,7 +620,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
     </div>
     <nav class="sidebar-nav">
       <div class="nav-section-label">Overview</div>
-      <a href="admin.html" class="active"><span class="nav-icon">&#9642;</span> Dashboard</a>
+      <a href="/admin.html" class="active"><span class="nav-icon">&#9642;</span> Dashboard</a>
       <a href="#"><span class="nav-icon">&#9642;</span> Users</a>
       <a href="#"><span class="nav-icon">&#9642;</span> Orders</a>
       <a href="#"><span class="nav-icon">&#9642;</span> Listings</a>
@@ -629,21 +629,21 @@ tr:hover td{background:rgba(245,240,232,0.5)}
       <a href="#"><span class="nav-icon">&#9642;</span> Disputes</a>
       <a href="#"><span class="nav-icon">&#9642;</span> SMS Logs</a>
       <div class="nav-section-label">System</div>
-      <a href="#"><span class="nav-icon">&#9642;</span> Settings</a>
+      <a href="/dashboard.html"><span class="nav-icon">&#9642;</span> Settings</a>
       <a href="#"><span class="nav-icon">&#9642;</span> Analytics</a>
     </nav>
     <div class="sidebar-bottom">
-      <a href="login.html" style="display:flex;align-items:center;gap:10px;color:rgba(245,240,232,0.5);font-size:0.85rem;padding:10px 12px;border-radius:var(--radius)">Sign Out</a>
+      <a href="/login.html" style="display:flex;align-items:center;gap:10px;color:rgba(245,240,232,0.5);font-size:0.85rem;padding:10px 12px;border-radius:var(--radius)">Sign Out</a>
     </div>
   </aside>
 
   <div class="main-content">
     <div class="topbar">
-      <div class="topbar-left"><h1>Admin Dashboard</h1><p>System overview · AgriLink Rwanda</p></div>
+      <div class="topbar-left"><h1>Admin Dashboard</h1><p>System overview Â· AgriLink Rwanda</p></div>
       <div class="topbar-right">
         <div class="topbar-search">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7a8e75" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" placeholder="Search users, orders…"/>
+          <input type="text" placeholder="Search users, ordersâ€¦"/>
         </div>
         <!-- Notification bell -->
         <div class="topbar-notif">
@@ -665,21 +665,21 @@ tr:hover td{background:rgba(245,240,232,0.5)}
 
       <!-- SYSTEM STATS with real photos -->
       <div class="stats-row mb-32">
-        <div class="stat-card" style="border-left:3px solid var(--olive)"><div class="stat-card-body"><div class="stat-card-val" id="statUsers">—</div><div class="stat-card-label">Total Users</div></div></div>
-        <div class="stat-card" style="border-left:3px solid #3498db"><div class="stat-card-body"><div class="stat-card-val" id="statOrders">—</div><div class="stat-card-label">Total Orders</div></div></div>
-        <div class="stat-card" style="border-left:3px solid #f39c12"><div class="stat-card-body"><div class="stat-card-val" id="statProducts">—</div><div class="stat-card-label">Products Listed</div></div></div>
-        <div class="stat-card" style="border-left:3px solid #e74c3c"><div class="stat-card-body"><div class="stat-card-val" id="statTransports">—</div><div class="stat-card-label">Transports</div></div></div>
+        <div class="stat-card" style="border-left:3px solid var(--olive)"><div class="stat-card-body"><div class="stat-card-val" id="statUsers">â€”</div><div class="stat-card-label">Total Users</div></div></div>
+        <div class="stat-card" style="border-left:3px solid #3498db"><div class="stat-card-body"><div class="stat-card-val" id="statOrders">â€”</div><div class="stat-card-label">Total Orders</div></div></div>
+        <div class="stat-card" style="border-left:3px solid #f39c12"><div class="stat-card-body"><div class="stat-card-val" id="statProducts">â€”</div><div class="stat-card-label">Products Listed</div></div></div>
+        <div class="stat-card" style="border-left:3px solid #e74c3c"><div class="stat-card-body"><div class="stat-card-val" id="statTransports">â€”</div><div class="stat-card-label">Transports</div></div></div>
       </div>
 
       <!-- ALERTS -->
       <div class="mb-24">
         <div class="alert alert-warn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><triangle points="10.29 3 1.45 20 22.55 20"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          3 farmers have unverified accounts awaiting review. <a href="#" style="color:var(--olive);font-weight:500;margin-left:4px">Review now →</a>
+          3 farmers have unverified accounts awaiting review. <a href="#" style="color:var(--olive);font-weight:500;margin-left:4px">Review now â†’</a>
         </div>
         <div class="alert alert-info">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          Google Maps API key expires in 14 days. <a href="#" style="color:var(--olive);font-weight:500;margin-left:4px">Renew →</a>
+          Google Maps API key expires in 14 days. <a href="#" style="color:var(--olive);font-weight:500;margin-left:4px">Renew â†’</a>
         </div>
       </div>
 
@@ -712,9 +712,9 @@ tr:hover td{background:rgba(245,240,232,0.5)}
           <div class="card-body" style="display:flex;align-items:center;gap:28px">
             <div style="width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--olive) 0% 52%,var(--sage) 52% 78%,var(--sage-light) 78% 92%,#ddd 92%);flex-shrink:0"></div>
             <div style="display:flex;flex-direction:column;gap:10px">
-              <div style="display:flex;align-items:center;gap:10px"><span style="width:11px;height:11px;border-radius:3px;background:var(--olive);flex-shrink:0"></span><div><strong style="font-size:0.87rem">Farmers</strong><span style="display:block;font-size:0.74rem;color:var(--text-light)">1,200 · 52%</span></div></div>
-              <div style="display:flex;align-items:center;gap:10px"><span style="width:11px;height:11px;border-radius:3px;background:var(--sage);flex-shrink:0"></span><div><strong style="font-size:0.87rem">Buyers</strong><span style="display:block;font-size:0.74rem;color:var(--text-light)">340 · 26%</span></div></div>
-              <div style="display:flex;align-items:center;gap:10px"><span style="width:11px;height:11px;border-radius:3px;background:var(--sage-light);flex-shrink:0"></span><div><strong style="font-size:0.87rem">Transporters</strong><span style="display:block;font-size:0.74rem;color:var(--text-light)">89 · 14%</span></div></div>
+              <div style="display:flex;align-items:center;gap:10px"><span style="width:11px;height:11px;border-radius:3px;background:var(--olive);flex-shrink:0"></span><div><strong style="font-size:0.87rem">Farmers</strong><span style="display:block;font-size:0.74rem;color:var(--text-light)">1,200 Â· 52%</span></div></div>
+              <div style="display:flex;align-items:center;gap:10px"><span style="width:11px;height:11px;border-radius:3px;background:var(--sage);flex-shrink:0"></span><div><strong style="font-size:0.87rem">Buyers</strong><span style="display:block;font-size:0.74rem;color:var(--text-light)">340 Â· 26%</span></div></div>
+              <div style="display:flex;align-items:center;gap:10px"><span style="width:11px;height:11px;border-radius:3px;background:var(--sage-light);flex-shrink:0"></span><div><strong style="font-size:0.87rem">Transporters</strong><span style="display:block;font-size:0.74rem;color:var(--text-light)">89 Â· 14%</span></div></div>
             </div>
           </div>
         </div>
@@ -746,7 +746,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
   <div class="modal">
     <div class="modal-header">
       <h3>Confirm Suspension</h3>
-      <button class="modal-close" onclick="document.getElementById('suspendModal').classList.remove('open')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('suspendModal').classList.remove('open')">âœ•</button>
     </div>
     <div class="modal-body">
       <div class="alert alert-warn">
@@ -762,7 +762,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
       </div>
       <div class="form-group">
         <label class="form-label">Internal Notes</label>
-        <textarea class="form-textarea" style="min-height:70px" placeholder="Notes visible only to admins…"></textarea>
+        <textarea class="form-textarea" style="min-height:70px" placeholder="Notes visible only to adminsâ€¦"></textarea>
       </div>
     </div>
     <div class="modal-footer">
@@ -798,7 +798,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Users table
   try {
     const res = await Users.list();
-    const users = res.rows || [];
+    const users = getItems(res);
     const tbody = document.querySelector('.card tbody');
     if (tbody) {
       tbody.innerHTML = users.length ? users.map(u => `
@@ -808,8 +808,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div><strong style="display:block;font-size:0.88rem">${u.name}</strong><span style="font-size:0.74rem;color:var(--text-light)">${u.email}</span></div>
           </div></td>
           <td><span class="badge badge-${u.role==='farmer'?'green':u.role==='buyer'?'blue':'yellow'}">${u.role}</span></td>
-          <td>${u.location || '—'}</td>
-          <td>—</td><td>—</td>
+          <td>${u.location || 'â€”'}</td>
+          <td>â€”</td><td>â€”</td>
           <td><span class="badge badge-green">Active</span></td>
           <td style="display:flex;gap:6px;padding-top:14px">
             <button class="btn btn-danger btn-sm" onclick="deleteUser(${u.id})">Delete</button>
@@ -827,3 +827,65 @@ async function deleteUser(id) {
 </script>
 </body>
 </html>
+
+
+<script src="../js/api/api.js"></script>
+<script>
+function switchTab(el){ document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); }
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.topbar-notif')) document.querySelectorAll('.notif-panel').forEach(p=>p.classList.remove('open'));
+});
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const user = requireAuth(['admin']);
+  if (!user) return;
+
+  const initials = user.name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('adminAvatar').textContent = initials;
+  document.getElementById('adminTopAvatar').textContent = initials;
+  document.getElementById('adminName').textContent = user.name;
+  document.getElementById('adminRole').textContent = user.role;
+
+  document.querySelector('.sidebar-bottom a').addEventListener('click', e => { e.preventDefault(); signOutHandler(); });
+
+  // Analytics
+  try {
+    const stats = await Admin.analytics();
+    document.getElementById('statUsers').textContent = (stats.users||0).toLocaleString();
+    document.getElementById('statOrders').textContent = (stats.orders||0).toLocaleString();
+    document.getElementById('statProducts').textContent = (stats.products||0).toLocaleString();
+    document.getElementById('statTransports').textContent = (stats.transports||0).toLocaleString();
+  } catch(e) { console.warn('Analytics error', e); }
+
+  // Users table
+  const tbody = document.getElementById('usersTableBody');
+  try {
+    const res = await Users.list();
+    const users = getItems(res);
+    tbody.innerHTML = users.length ? users.map(u => `
+      <tr>
+        <td><div style="display:flex;align-items:center;gap:10px">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:var(--forest);font-weight:600">${u.name.charAt(0).toUpperCase()}</div>
+          <div><strong style="display:block;font-size:0.88rem">${u.name}</strong><span style="font-size:0.74rem;color:var(--text-light)">${u.email}</span></div>
+        </div></td>
+        <td><span class="badge badge-${u.role==='farmer'?'green':u.role==='buyer'?'blue':'yellow'}">${u.role}</span></td>
+        <td>${u.location||'&mdash;'}</td><td>&mdash;</td><td>&mdash;</td>
+        <td><span class="badge badge-green">Active</span></td>
+        <td style="display:flex;gap:6px;padding-top:14px">
+          <button class="btn btn-danger btn-sm" onclick="deleteUser(${u.id})">Delete</button>
+        </td>
+      </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-light)">No users found.</td></tr>';
+  } catch(e) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:#c0392b">Failed to load users.</td></tr>';
+  }
+});
+
+async function deleteUser(id) {
+  if (!confirm('Delete this user permanently?')) return;
+  try { await Users.delete(id); showToast('User deleted.'); setTimeout(() => location.reload(), 600); }
+  catch(e) { showToast(e.message||'Failed.','error'); }
+}
+</script>
+</body>
+</html>
+

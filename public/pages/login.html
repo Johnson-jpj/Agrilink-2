@@ -135,7 +135,7 @@ input,textarea,select,button{font-family:inherit}
 
   <!-- TOP: Logo + headline -->
   <div>
-    <a href="index.html" class="auth-logo">
+    <a href="/index.html" class="auth-logo">
       <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=80&q=80&fit=crop" alt="AgriLink logo"/>
       AgriLink <span style="font-style:italic;color:var(--sage-light)">Rwanda</span>
     </a>
@@ -177,7 +177,7 @@ input,textarea,select,button{font-family:inherit}
 <div class="auth-right">
 
   <h1>Sign in</h1>
-  <p class="auth-sub">Don't have an account? <a href="register.html">Create one free →</a></p>
+  <p class="auth-sub">Don't have an account? <a href="/register.html">Create one free →</a></p>
 
   <!-- Info alert -->
   <div class="alert alert-info">
@@ -219,7 +219,7 @@ input,textarea,select,button{font-family:inherit}
   </div>
 
   <!-- GLOWING SIGN IN BUTTON -->
-  <a href="dashboard.html">
+  <a href="/dashboard.html">
     <button class="btn btn-primary btn-lg btn-pulse" type="button">
       <!-- Lock icon -->
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -270,7 +270,7 @@ function togglePwd() {
 // Replace the static sign-in link with a real login handler
 document.addEventListener('DOMContentLoaded', () => {
   // If already logged in, redirect
-  if (getToken()) window.location.href = 'dashboard.html';
+  if (getToken()) window.location.href = '/dashboard.html';
 
   const btn = document.querySelector('.btn-primary');
   const emailInput = document.querySelector('input[type="email"]');

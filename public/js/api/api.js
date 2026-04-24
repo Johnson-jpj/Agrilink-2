@@ -19,6 +19,19 @@ async function request(method, path, body = null, auth = true) {
   return data;
 }
 
+// Handles all response shapes: { items }, { rows }, { orders }, plain array
+function getItems(res) {
+  if (!res) return [];
+  if (Array.isArray(res)) return res;
+  if (Array.isArray(res.items)) return res.items;
+  if (Array.isArray(res.rows)) return res.rows;
+  if (Array.isArray(res.orders)) return res.orders;
+  if (Array.isArray(res.users)) return res.users;
+  if (Array.isArray(res.products)) return res.products;
+  if (Array.isArray(res.transports)) return res.transports;
+  return [];
+}
+
 const Auth = {
   async register(payload) { return request('POST', '/auth/register', payload, false); },
   async login(payload)    { return request('POST', '/auth/login', payload, false); },
@@ -29,7 +42,7 @@ const Users = {
   async delete(id) { return request('DELETE', `/users/${id}`); },
 };
 const Products = {
-  async list()              { return request('GET', '/products'); },
+  async list()              { return request('GET', '/products', null, false); },
   async myListings()        { return request('GET', '/products/me'); },
   async create(payload)     { return request('POST', '/products', payload); },
   async update(id, payload) { return request('PUT', `/products/${id}`, payload); },
@@ -56,7 +69,6 @@ const Admin = {
   async allOrders() { return request('GET', '/admin/orders'); },
 };
 
-// ── UI Helpers ────────────────────────────────────────────
 function showToast(msg, type = 'success') {
   let toast = document.getElementById('agriToast');
   if (!toast) {
@@ -97,6 +109,7 @@ function signOutHandler() {
 }
 
 function statusBadge(status) {
+  const s = status || 'pending';
   const map = { delivered: 'badge-green', pending: 'badge-sage', in_transit: 'badge-yellow', processing: 'badge-blue', cancelled: 'badge-red' };
-  return `<span class="badge ${map[status] || 'badge-sage'}">${status.replace('_',' ')}</span>`;
+  return `<span class="badge ${map[s] || 'badge-sage'}">${s.replace('_', ' ')}</span>`;
 }

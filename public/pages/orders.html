@@ -620,17 +620,17 @@ tr:hover td{background:rgba(245,240,232,0.5)}
     </div>
     <nav class="sidebar-nav">
       <div class="nav-section-label">Main</div>
-      <a href="dashboard.html"><span class="nav-icon">&#9642;</span> Dashboard</a>
-      <a href="products.html"><span class="nav-icon">&#9642;</span> Marketplace</a>
-      <a href="orders.html" class="active"><span class="nav-icon">&#9642;</span> My Orders</a>
-      <a href="tracking.html"><span class="nav-icon">&#9642;</span> Delivery Tracking</a>
+      <a href="/dashboard.html"><span class="nav-icon">&#9642;</span> Dashboard</a>
+      <a href="/products.html"><span class="nav-icon">&#9642;</span> Marketplace</a>
+      <a href="/orders.html" class="active"><span class="nav-icon">&#9642;</span> My Orders</a>
+      <a href="/tracking.html"><span class="nav-icon">&#9642;</span> Delivery Tracking</a>
       <div class="nav-section-label">Manage</div>
-      <a href="#"><span class="nav-icon">&#9642;</span> My Listings</a>
-      <a href="#"><span class="nav-icon">&#9642;</span> Reviews</a>
-      <a href="#"><span class="nav-icon">&#9642;</span> Messages</a>
+      <a href="/listings.html"><span class="nav-icon">&#9642;</span> My Listings</a>
+      <a href="/reviews.html"><span class="nav-icon">&#9642;</span> Reviews</a>
+      <a href="/messages.html"><span class="nav-icon">&#9642;</span> Messages</a>
     </nav>
     <div class="sidebar-bottom">
-      <a href="login.html" style="display:flex;align-items:center;gap:10px;color:rgba(245,240,232,0.5);font-size:0.85rem;padding:10px 12px;border-radius:var(--radius)">Sign Out</a>
+      <a href="/login.html" style="display:flex;align-items:center;gap:10px;color:rgba(245,240,232,0.5);font-size:0.85rem;padding:10px 12px;border-radius:var(--radius)">Sign Out</a>
     </div>
   </aside>
 
@@ -674,7 +674,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
 
       <!-- CURRENT ORDER / CART -->
       <div class="card mb-24">
-        <div class="card-header"><h3>Current Order</h3><a href="products.html" class="btn btn-outline btn-sm">+ Add Items</a></div>
+        <div class="card-header"><h3>Current Order</h3><a href="/products.html" class="btn btn-outline btn-sm">+ Add Items</a></div>
         <div class="card-body">
           <div class="order-layout">
             <div>
@@ -748,7 +748,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
       <div class="alert alert-success" id="confirmMsg">Order placed! A transporter will be assigned within 2 hours.</div>
       <p style="font-size:0.88rem;color:var(--text-mid);margin-top:12px">SMS notification will be sent to your registered number.</p>
     </div>
-    <div class="modal-footer"><a href="tracking.html" class="btn btn-primary">Track My Order →</a></div>
+    <div class="modal-footer"><a href="/tracking.html" class="btn btn-primary">Track My Order →</a></div>
   </div>
 </div>
 
@@ -789,7 +789,12 @@ tr:hover td{background:rgba(245,240,232,0.5)}
 <script>
 function switchTab(el){ document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); }
 function changeQty(btn,d){ const s=btn.parentElement.querySelector('span'); s.textContent=Math.max(1,parseInt(s.textContent)+d); }
-function setStars(id,n){ document.getElementById(id).querySelectorAll('span').forEach((s,i)=>s.style.color=i<n?'#b8860b':'#ccc'); }
+function setStars(id,n){
+  document.getElementById(id).querySelectorAll('span').forEach((s,i)=>{
+    s.style.color = i < n ? '#b8860b' : '#ccc';
+  });
+  document.getElementById(id).dataset.rating = n;
+}
 document.addEventListener('click',function(e){ if(!e.target.closest('.topbar-notif')) document.querySelectorAll('.notif-panel').forEach(p=>p.classList.remove('open')); });
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -807,7 +812,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   try {
     const res = await Orders.list();
-    const orders = res.rows || [];
+    const orders = getItems(res);
     const pending   = orders.filter(o => o.status === 'pending').length;
     const transit   = orders.filter(o => o.status === 'in_transit').length;
     const delivered = orders.filter(o => o.status === 'delivered').length;
@@ -841,7 +846,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <td>—</td>
         <td>${statusBadge(o.status)}</td>
         <td>
-          ${o.status==='delivered'?`<button class="btn btn-ghost btn-sm" onclick="openReview(${o.id},'${o.product?.name||'Order'}')">Rate</button>`:''}
+          ${o.status==='delivered'?`<button class="btn btn-ghost btn-sm" onclick="openReview(${o.id},'${(o.product?.name||'Order').replace(/'/g,'')}',${o.product?.farmer?.id||o.product?.farmerId||1})">Rate</button>`:''}
           ${o.status==='in_transit'?`<a href="/tracking.html" class="btn btn-outline btn-sm">Track</a>`:''}
           ${o.status==='pending'?`<span style="font-size:0.8rem;color:var(--text-light)">Awaiting</span>`:''}
         </td>
@@ -851,20 +856,27 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Review submit
   document.querySelector('#reviewModal .btn-primary').addEventListener('click', async () => {
-    const targetId = parseInt(document.getElementById('reviewModal').dataset.targetId);
-    const rating = [...document.querySelectorAll('#starsFarmer span')].filter(s=>s.style.color==='rgb(184, 134, 11)').length || 5;
+    const modal = document.getElementById('reviewModal');
+    const targetId = parseInt(modal.dataset.targetId);
+    const rating = parseInt(document.getElementById('starsFarmer').dataset.rating) || 5;
     const comment = document.querySelector('#reviewModal .form-textarea')?.value || '';
-    if (!targetId) { document.getElementById('reviewModal').classList.remove('open'); return; }
-    try { await Reviews.create({ targetId, rating, comment }); showToast('Review submitted!'); }
-    catch(e) { showToast(e.message||'Review failed.','error'); }
-    document.getElementById('reviewModal').classList.remove('open');
+    if (!targetId) { showToast('No target user found for review.', 'error'); return; }
+    try {
+      await Reviews.create({ targetId, rating, comment });
+      showToast('Review submitted! Thank you.');
+    } catch(e) { showToast(e.message || 'Review failed.', 'error'); }
+    modal.classList.remove('open');
   });
 });
 
-function openReview(orderId, productName) {
-  document.getElementById('reviewModal').dataset.targetId = orderId;
+function openReview(orderId, productName, farmerId) {
+  const modal = document.getElementById('reviewModal');
+  modal.dataset.targetId = farmerId || orderId;
   document.getElementById('reviewOrderTitle').textContent = `Order #AG-${orderId} · ${productName}`;
-  document.getElementById('reviewModal').classList.add('open');
+  // Reset stars
+  document.querySelectorAll('#starsFarmer span, #starsTransport span').forEach(s => s.style.color = '#ccc');
+  document.querySelector('#reviewModal .form-textarea').value = '';
+  modal.classList.add('open');
 }
 </script>
 </body>

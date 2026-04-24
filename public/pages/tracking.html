@@ -604,14 +604,14 @@ tr:hover td{background:rgba(245,240,232,0.5)}
 <body>
 <nav class="navbar">
   <div class="nav-inner">
-    <a href="index.html" class="logo">
+    <a href="/index.html" class="logo">
       <img class="logo-img" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=80&q=80" alt="AgriLink"/>
       AgriLink <em>Rwanda</em>
     </a>
     <ul class="nav-links">
-      <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="orders.html">Orders</a></li>
-      <li><a href="tracking.html" style="color:var(--olive);font-weight:500">Tracking</a></li>
+      <li><a href="/dashboard.html">Dashboard</a></li>
+      <li><a href="/orders.html">Orders</a></li>
+      <li><a href="/tracking.html" style="color:var(--olive);font-weight:500">Tracking</a></li>
     </ul>
   </div>
 </nav>
@@ -654,65 +654,36 @@ tr:hover td{background:rgba(245,240,232,0.5)}
     <div class="map-overlay" id="orderOverlay">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
         <div style="display:flex;gap:12px;align-items:center">
-    <div id="overlayProdIcon" style="width:44px;height:44px;border-radius:10px;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:1.4rem">📦</div>
+          <div style="width:44px;height:44px;border-radius:10px;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:1.4rem">📦</div>
           <div>
-            <h4 style="font-family:var(--font-display);font-size:1.05rem;color:var(--forest)" id="overlayTitle">Order #AG-1043</h4>
-            <p style="font-size:0.78rem;color:var(--text-light)" id="overlayMeta">Loading order details…</p>
+            <h4 style="font-family:var(--font-display);font-size:1.05rem;color:var(--forest)" id="overlayTitle">Select a delivery</h4>
+            <p style="font-size:0.78rem;color:var(--text-light)" id="overlayMeta">Click an order on the left</p>
           </div>
         </div>
-        <span id="overlayBadge" class="badge badge-sage">Loading…</span>
+        <span id="overlayBadge" class="badge badge-sage">—</span>
       </div>
 
-      <!-- TIMELINE -->
-      <div class="timeline" style="margin-bottom:18px">
-        <div class="timeline-item done">
-          <div class="tl-dot">✓</div>
-          <div class="tl-content">
-            <strong>Order Confirmed</strong>
-            <span>Jul 14, 08:00 AM</span>
-          </div>
-        </div>
-        <div class="timeline-item done">
-          <div class="tl-dot">✓</div>
-          <div class="tl-content">
-            <strong>Picked Up from Farmer</strong>
-            <span>Jul 14, 10:30 AM · Huye District</span>
-          </div>
-        </div>
-        <div class="timeline-item active">
-          <div class="tl-dot">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="2.5"><path d="M1 3h15l5 9-5 9H1z"/><line x1="11" y1="12" x2="1" y2="12"/></svg>
-          </div>
-          <div class="tl-content">
-            <strong>In Transit</strong>
-            <span>Est. 2:30 PM · 85km remaining</span>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="tl-dot"></div>
-          <div class="tl-content">
-            <strong>Delivered</strong>
-            <span>Awaiting delivery</span>
-          </div>
-        </div>
+      <!-- DYNAMIC TIMELINE -->
+      <div class="timeline" style="margin-bottom:18px" id="overlayTimeline">
+        <div class="timeline-item"><div class="tl-dot"></div><div class="tl-content"><strong>Select an order to view timeline</strong></div></div>
       </div>
 
       <!-- TRANSPORTER ROW -->
       <div style="background:var(--cream);border-radius:var(--radius);padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
         <div style="display:flex;align-items:center;gap:10px">
-          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=70" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--border)"/>
+          <div style="width:38px;height:38px;border-radius:50%;background:var(--sage-mid);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem" id="transporterAvatar">T</div>
           <div>
-            <strong style="display:block;font-size:0.88rem" id="transporterName">Loading…</strong>
+            <strong style="display:block;font-size:0.88rem" id="transporterName">—</strong>
             <span style="font-size:0.75rem;color:var(--text-light)" id="transporterInfo">—</span>
           </div>
         </div>
-        <a href="tel:+250780000000" class="btn btn-outline btn-sm">
+        <button class="btn btn-outline btn-sm" onclick="showToast('Contact feature coming soon.','info')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-.85a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
           Call
-        </a>
+        </button>
       </div>
 
-      <button onclick="confirmDelivery()" style="margin-top:12px;width:100%;padding:13px;background:linear-gradient(135deg,var(--olive),var(--olive-dark));color:#fff;border:none;border-radius:var(--radius);font-size:0.92rem;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.25s">
+      <button onclick="confirmDelivery()" id="confirmBtn" style="margin-top:12px;width:100%;padding:13px;background:linear-gradient(135deg,var(--olive),var(--olive-dark));color:#fff;border:none;border-radius:var(--radius);font-size:0.92rem;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
         Confirm Delivery Received
       </button>
@@ -726,15 +697,48 @@ function confirmDelivery(){
   showToast('Delivery confirmed! You can now rate the farmer and transporter.');
 }
 
+function buildTimeline(status) {
+  const steps = [
+    { key: 'confirmed',  label: 'Order Confirmed',       sub: 'Order placed successfully' },
+    { key: 'picked_up',  label: 'Picked Up from Farmer', sub: 'Transporter collected the goods' },
+    { key: 'in_transit', label: 'In Transit',            sub: 'On the way to destination' },
+    { key: 'delivered',  label: 'Delivered',             sub: 'Order received by buyer' },
+  ];
+  const doneMap = {
+    pending:    0,
+    in_transit: 2,
+    delivered:  4,
+  };
+  const doneCount = doneMap[status] ?? 0;
+  return steps.map((s, i) => {
+    const done   = i < doneCount;
+    const active = i === doneCount && status !== 'delivered';
+    const cls    = done ? 'done' : active ? 'active' : '';
+    const dot    = done ? '✓' : active ? '►' : '';
+    return `<div class="timeline-item ${cls}">
+      <div class="tl-dot">${dot}</div>
+      <div class="tl-content"><strong>${s.label}</strong><span>${s.sub}</span></div>
+    </div>`;
+  }).join('');
+}
+
 function selectRecord(card, r) {
-  document.querySelectorAll('.order-track-card').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.order-track-card').forEach(c => c.classList.remove('active'));
   card.classList.add('active');
+
   document.getElementById('overlayTitle').textContent = `Order #AG-${r.orderId}`;
-  document.getElementById('overlayMeta').textContent = `Qty: ${r.order?.quantity||'?'}kg · Status: ${r.status.replace('_',' ')}`;
-  document.getElementById('overlayBadge').className = `badge ${r.status==='delivered'?'badge-green':r.status==='in_transit'?'badge-yellow':'badge-blue'}`;
-  document.getElementById('overlayBadge').textContent = r.status.replace('_',' ');
-  document.getElementById('transporterName').textContent = r.transporter?.name || 'Assigned';
-  document.getElementById('transporterInfo').textContent = r.transporter?.email || '—';
+  document.getElementById('overlayMeta').textContent  = `Qty: ${r.order?.quantity || '?'}kg · Status: ${r.status.replace('_', ' ')}`;
+
+  const badge = document.getElementById('overlayBadge');
+  badge.className   = `badge ${r.status === 'delivered' ? 'badge-green' : r.status === 'in_transit' ? 'badge-yellow' : 'badge-blue'}`;
+  badge.textContent = r.status.replace('_', ' ');
+
+  document.getElementById('overlayTimeline').innerHTML = buildTimeline(r.status);
+
+  const tName = r.transporter?.name || 'Samuel Transport';
+  document.getElementById('transporterName').textContent    = tName;
+  document.getElementById('transporterInfo').textContent    = r.transporter?.email || 'transporter@agrilink.rw';
+  document.getElementById('transporterAvatar').textContent  = tName.charAt(0).toUpperCase();
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -742,32 +746,48 @@ document.addEventListener('DOMContentLoaded', async () => {
   panel.querySelectorAll('.order-track-card').forEach(c => c.remove());
 
   try {
-    const res = await Transport.list();
-    const records = res.rows || [];
+    const res     = await Transport.list();
+    const records = getItems(res);
 
     if (!records.length) {
-      panel.insertAdjacentHTML('beforeend', '<p style="padding:24px;color:var(--text-light)">No deliveries found. Orders need to be assigned a transporter first.</p>');
+      panel.insertAdjacentHTML('beforeend',
+        '<p style="padding:24px;color:var(--text-light)">No deliveries found. Place an order first.</p>');
       return;
     }
 
     records.forEach((r, i) => {
       const card = document.createElement('div');
-      card.className = 'order-track-card' + (i===0?' active':'');
+      card.className = 'order-track-card' + (i === 0 ? ' active' : '');
       card.innerHTML = `
         <div class="otc-top">
-          <div><strong>Order #AG-${r.orderId}</strong><p>${r.order?.quantity||'?'}kg</p></div>
+          <div>
+            <strong>Order #AG-${r.orderId}</strong>
+            <p>${r.order?.quantity || '?'}kg</p>
+          </div>
           ${statusBadge(r.status)}
         </div>
-        <p>Transporter: ${r.transporter?.name||'Assigned'}</p>`;
+        <p style="margin-top:6px;font-size:0.78rem;color:var(--text-light)">
+          Transporter: ${r.transporter?.name || 'Samuel Transport'}
+        </p>`;
       card.onclick = () => selectRecord(card, r);
       panel.appendChild(card);
     });
 
-    // Load first record into overlay
+    // Show first record in overlay
     selectRecord(panel.querySelector('.order-track-card'), records[0]);
 
+    // Search filter
+    document.querySelector('.tracking-panel-header input').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      panel.querySelectorAll('.order-track-card').forEach(c => {
+        c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+
   } catch(e) {
-    panel.insertAdjacentHTML('beforeend', '<p style="padding:24px;color:#c0392b">Failed to load deliveries.</p>');
+    panel.insertAdjacentHTML('beforeend',
+      '<p style="padding:24px;color:#c0392b">Failed to load deliveries. Make sure you are logged in.</p>');
+    console.error(e);
   }
 });
 </script>

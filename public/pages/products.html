@@ -608,20 +608,20 @@ tr:hover td{background:rgba(245,240,232,0.5)}
 <body>
 <nav class="navbar">
   <div class="nav-inner">
-    <a href="index.html" class="logo">
+    <a href="/index.html" class="logo">
       <img class="logo-img" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=80&q=80" alt="AgriLink"/>
       AgriLink <em>Rwanda</em>
     </a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="products.html" style="color:var(--olive)">Marketplace</a></li>
-      <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="login.html" class="btn btn-outline">Login</a></li>
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/products.html" style="color:var(--olive)">Marketplace</a></li>
+      <li><a href="/dashboard.html">Dashboard</a></li>
+      <li><a href="/login.html" class="btn btn-outline">Login</a></li>
     </ul>
     <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')">&#9776;</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">Home</a><a href="products.html">Marketplace</a><a href="login.html">Login</a>
+    <a href="/index.html">Home</a><a href="/products.html">Marketplace</a><a href="/login.html">Login</a>
   </div>
 </nav>
 
@@ -692,187 +692,14 @@ tr:hover td{background:rgba(245,240,232,0.5)}
 
   <div class="products-grid-wrap">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-      <p style="font-size:0.88rem;color:var(--text-light)">Showing <strong>24 results</strong></p>
+      <p style="font-size:0.88rem;color:var(--text-light)">Showing <strong id="resultCount">0 results</strong></p>
     </div>
 
     <div class="products-grid">
-
-      <div class="product-card" onclick="openProduct('Fresh Spinach','https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=600&q=80')">
-        <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&q=75" alt="Spinach"/>
-          <span class="badge badge-green">Organic</span>
-        </div>
-        <div class="product-info">
-          <h4>Fresh Spinach</h4>
-          <p class="product-meta">Musanze District · 200kg available</p>
-          <div class="product-price">450 <span>RWF/kg</span></div>
-          <div class="product-footer">
-            <div class="product-farmer-row">
-              <img class="farmer-avatar-sm" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&q=70" alt=""/>
-              <span class="product-farmer">Jean Kagabo</span>
-            </div>
-            <span class="stars">★ 4.9</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card" onclick="openProduct('Fresh Tomatoes','https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=600&q=80')">
-        <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400&q=75" alt="Tomatoes"/>
-          <span class="badge badge-blue">Verified</span>
-        </div>
-        <div class="product-info">
-          <h4>Fresh Tomatoes</h4>
-          <p class="product-meta">Huye District · 1,200kg available</p>
-          <div class="product-price">320 <span>RWF/kg</span></div>
-          <div class="product-footer">
-            <div class="product-farmer-row">
-              <img class="farmer-avatar-sm" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&q=70" alt=""/>
-              <span class="product-farmer">Marie Uwase</span>
-            </div>
-            <span class="stars">★ 4.7</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card" onclick="openProduct('Irish Potatoes','https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600&q=80')">
-        <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&q=75" alt="Potatoes"/>
-        </div>
-        <div class="product-info">
-          <h4>Irish Potatoes</h4>
-          <p class="product-meta">Rubavu District · 2,000kg available</p>
-          <div class="product-price">200 <span>RWF/kg</span></div>
-          <div class="product-footer">
-            <div class="product-farmer-row">
-              <img class="farmer-avatar-sm" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&q=70" alt=""/>
-              <span class="product-farmer">Patrick Nzima</span>
-            </div>
-            <span class="stars">★ 4.8</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card" onclick="openProduct('Yellow Maize','https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=600&q=80')">
-        <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&q=75" alt="Maize"/>
-          <span class="badge badge-green">Organic</span>
-        </div>
-        <div class="product-info">
-          <h4>Yellow Maize</h4>
-          <p class="product-meta">Gatsibo District · 5,000kg available</p>
-          <div class="product-price">280 <span>RWF/kg</span></div>
-          <div class="product-footer">
-            <div class="product-farmer-row">
-              <img class="farmer-avatar-sm" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&q=70" alt=""/>
-              <span class="product-farmer">Claude Habimana</span>
-            </div>
-            <span class="stars">★ 4.6</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card" onclick="openProduct('Red Kidney Beans','https://images.unsplash.com/photo-1585664811087-47f65abbad64?w=600&q=80')">
-        <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1585664811087-47f65abbad64?w=400&q=75" alt="Beans"/>
-        </div>
-        <div class="product-info">
-          <h4>Red Kidney Beans</h4>
-          <p class="product-meta">Rwamagana · 800kg available</p>
-          <div class="product-price">700 <span>RWF/kg</span></div>
-          <div class="product-footer">
-            <div class="product-farmer-row">
-              <img class="farmer-avatar-sm" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&q=70" alt=""/>
-              <span class="product-farmer">Solange Mukamana</span>
-            </div>
-            <span class="stars">★ 5.0</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card" onclick="openProduct('Fresh Cabbage','https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=600&q=80')">
-        <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=400&q=75" alt="Cabbage"/>
-          <span class="badge badge-green">Organic</span>
-        </div>
-        <div class="product-info">
-          <h4>Fresh Cabbage</h4>
-          <p class="product-meta">Gakenke District · 300kg available</p>
-          <div class="product-price">180 <span>RWF/kg</span></div>
-          <div class="product-footer">
-            <div class="product-farmer-row">
-              <img class="farmer-avatar-sm" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&q=70" alt=""/>
-              <span class="product-farmer">Fidele N.</span>
-            </div>
-            <span class="stars">★ 4.5</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card" onclick="openProduct('Hass Avocados','https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=600&q=80')">
-        <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&q=75" alt="Avocados"/>
-          <span class="badge badge-blue">Verified</span>
-        </div>
-        <div class="product-info">
-          <h4>Hass Avocados</h4>
-          <p class="product-meta">Nyamagabe · 1,500 units</p>
-          <div class="product-price">120 <span>RWF/unit</span></div>
-          <div class="product-footer">
-            <div class="product-farmer-row">
-              <img class="farmer-avatar-sm" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&q=70" alt=""/>
-              <span class="product-farmer">Chantal Ingabire</span>
-            </div>
-            <span class="stars">★ 4.9</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card" onclick="openProduct('Farm Eggs','https://images.unsplash.com/photo-1569288052389-dac9b0ac9eac?w=600&q=80')">
-        <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1569288052389-dac9b0ac9eac?w=400&q=75" alt="Eggs"/>
-        </div>
-        <div class="product-info">
-          <h4>Farm Eggs (30-tray)</h4>
-          <p class="product-meta">Gasabo · 200 trays available</p>
-          <div class="product-price">3,500 <span>RWF/tray</span></div>
-          <div class="product-footer">
-            <div class="product-farmer-row">
-              <img class="farmer-avatar-sm" src="detmold-egg-2580929_1920" alt=""/>
-              <span class="product-farmer">Emmanuel Ntare</span>
-            </div>
-            <span class="stars">★ 4.7</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card" onclick="openProduct('Red Onions','https://images.unsplash.com/photo-1508747703725-719777637510?w=600&q=80')">
-        <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1508747703725-719777637510?w=400&q=75" alt="Onions"/>
-        </div>
-        <div class="product-info">
-          <h4>Red Onions</h4>
-          <p class="product-meta">Musanze District · 600kg available</p>
-          <div class="product-price">550 <span>RWF/kg</span></div>
-          <div class="product-footer">
-            <div class="product-farmer-row">
-              <img class="farmer-avatar-sm" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&q=70" alt=""/>
-              <span class="product-farmer">Ange Mutoni</span>
-            </div>
-            <span class="stars">★ 4.6</span>
-          </div>
-        </div>
-      </div>
-
+      <div class="loader-spinner"></div>
     </div>
 
-    <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:40px;padding-bottom:48px">
-      <button class="btn btn-ghost btn-sm">← Prev</button>
-      <button class="btn btn-primary btn-sm">1</button>
-      <button class="btn btn-ghost btn-sm">2</button>
-      <button class="btn btn-ghost btn-sm">3</button>
-      <button class="btn btn-ghost btn-sm">Next →</button>
-    </div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:40px;padding-bottom:48px" id="pagination"></div>
   </div>
 </div>
 
@@ -891,8 +718,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
         <div>
           <strong style="display:block;font-size:0.72rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Farmer</strong>
           <div style="display:flex;align-items:center;gap:8px">
-            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&q=70" style="width:28px;height:28px;border-radius:50%;object-fit:cover" alt=""/>
-            <span id="modalFarmer">Jean Kagabo ★ 4.9</span>
+            <span id="modalFarmer" style="font-size:0.9rem">Farmer</span>
           </div>
         </div>
         <div><strong style="display:block;font-size:0.72rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Location</strong><span>Musanze District</span></div>
@@ -908,7 +734,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="document.getElementById('productModal').classList.remove('open')">Cancel</button>
-      <a href="orders.html" class="btn btn-primary btn-pulse">Place Order →</a>
+      <button class="btn btn-primary btn-pulse" id="placeOrderBtn">Place Order →</button>
     </div>
   </div>
 </div>
@@ -918,6 +744,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
 function toggleChip(el){
   document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
   el.classList.add('active');
+  filterProducts(el.textContent.trim());
 }
 function openProduct(name, img, productId, price, quantity, farmerName){
   document.getElementById('modalTitle').textContent = name;
@@ -938,35 +765,73 @@ const IMGS = [
   'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&q=75',
 ];
 
+// Category map — product name keywords → category
+const CATEGORY_MAP = {
+  Vegetables: ['spinach','tomato','onion','pepper','broccoli','cabbage','leek','carrot','lettuce','kale','garlic','courgette','eggplant','pumpkin'],
+  Fruits:     ['avocado','banana','passion','pineapple','watermelon','mango','orange','papaya','strawberry','guava','lemon','lime'],
+  Grains:     ['maize','wheat','flour','sorghum','bean','soybean','groundnut','rice','millet','oat'],
+  Roots:      ['potato','cassava','yam','taro','ginger','turmeric'],
+  Dairy:      ['egg','milk','butter','honey','cheese','yogurt','cream'],
+};
+
+function getCategory(name) {
+  const lower = name.toLowerCase();
+  for (const [cat, kws] of Object.entries(CATEGORY_MAP)) {
+    if (kws.some(k => lower.includes(k))) return cat;
+  }
+  return 'Other';
+}
+
+let allProducts = [];
+
+function filterProducts(category) {
+  const grid = document.querySelector('.products-grid');
+  const countEl = document.getElementById('resultCount');
+  const filtered = category === 'All'
+    ? allProducts
+    : allProducts.filter(p => getCategory(p.name) === category);
+
+  if (countEl) countEl.textContent = filtered.length + ' results';
+
+  if (!filtered.length) {
+    grid.innerHTML = `<p style="padding:40px;color:var(--text-light);text-align:center;grid-column:1/-1">No ${category} products found.</p>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((p) => {
+    const idx = allProducts.findIndex(x => x.id === p.id);
+    const img = IMGS[idx % IMGS.length];
+    return `
+      <div class="product-card" onclick="openProduct('${p.name.replace(/'/g,"\\'")}',' ${img}',${p.id},${p.price},${p.quantity},'Farmer')">
+        <div class="product-thumb">
+          <img src="${img}" alt="${p.name}"/>
+          <span class="badge badge-green">${getCategory(p.name)}</span>
+        </div>
+        <div class="product-info">
+          <h4>${p.name}</h4>
+          <p class="product-meta">Rwanda &middot; ${p.quantity}kg available</p>
+          <div class="product-price">${Number(p.price).toLocaleString()} <span>RWF/kg</span></div>
+          <div class="product-footer">
+            <span class="product-farmer">🌿 Farmer</span>
+            <span class="stars">★ 4.8</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   const grid = document.querySelector('.products-grid');
-  const countEl = document.querySelector('.products-grid-wrap p strong');
+  const countEl = document.getElementById('resultCount');
   grid.innerHTML = '<div class="loader-spinner"></div>';
 
   try {
     const res = await Products.list();
-    const products = res.rows || [];
+    const products = getItems(res);
+    allProducts = products;
     if (countEl) countEl.textContent = products.length + ' results';
 
-    grid.innerHTML = products.length ? products.map((p, i) => {
-      const img = IMGS[i % IMGS.length];
-      return `
-        <div class="product-card" onclick="openProduct('${p.name.replace(/'/g,"\\'")}',' ${img}',${p.id},${p.price},${p.quantity},'Farmer')">
-          <div class="product-thumb">
-            <img src="${img}" alt="${p.name}"/>
-            <span class="badge badge-green">Fresh</span>
-          </div>
-          <div class="product-info">
-            <h4>${p.name}</h4>
-            <p class="product-meta">Rwanda &middot; ${p.quantity}kg available</p>
-            <div class="product-price">${p.price} <span>RWF/kg</span></div>
-            <div class="product-footer">
-              <span class="product-farmer">🌿 Farmer</span>
-              <span class="stars">★ 4.8</span>
-            </div>
-          </div>
-        </div>`;
-    }).join('') : '<p style="padding:40px;color:var(--text-light);text-align:center">No products listed yet.</p>';
+    filterProducts('All');
   } catch(e) {
     grid.innerHTML = '<p style="padding:40px;color:#c0392b;text-align:center">Failed to load products. Make sure the backend is running.</p>';
   }
@@ -989,9 +854,49 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Search filter
   document.querySelector('.filter-search input').addEventListener('input', function() {
     const q = this.value.toLowerCase();
-    document.querySelectorAll('.product-card').forEach(card => {
-      card.style.display = card.querySelector('h4').textContent.toLowerCase().includes(q) ? '' : 'none';
-    });
+    const activeChip = document.querySelector('.filter-chip.active');
+    const category = activeChip ? activeChip.textContent.trim() : 'All';
+    const source = category === 'All' ? allProducts : allProducts.filter(p => getCategory(p.name) === category);
+    const filtered = q ? source.filter(p => p.name.toLowerCase().includes(q)) : source;
+    const countEl = document.getElementById('resultCount');
+    if (countEl) countEl.textContent = filtered.length + ' results';
+    const grid = document.querySelector('.products-grid');
+    if (!filtered.length) {
+      grid.innerHTML = '<p style="padding:40px;color:var(--text-light);text-align:center;grid-column:1/-1">No products match your search.</p>';
+      return;
+    }
+    grid.innerHTML = filtered.map((p, i) => {
+      const img = IMGS[i % IMGS.length];
+      return `<div class="product-card" onclick="openProduct('${p.name.replace(/'/g,"\\'")}',' ${img}',${p.id},${p.price},${p.quantity},'Farmer')">
+        <div class="product-thumb"><img src="${img}" alt="${p.name}"/><span class="badge badge-green">${getCategory(p.name)}</span></div>
+        <div class="product-info">
+          <h4>${p.name}</h4>
+          <p class="product-meta">Rwanda &middot; ${p.quantity}kg available</p>
+          <div class="product-price">${Number(p.price).toLocaleString()} <span>RWF/kg</span></div>
+          <div class="product-footer"><span class="product-farmer">🌿 Farmer</span><span class="stars">★ 4.8</span></div>
+        </div></div>`;
+    }).join('');
+  });
+
+  // Sort
+  document.querySelector('.filter-bar .form-select').addEventListener('change', function() {
+    const activeChip = document.querySelector('.filter-chip.active');
+    const category = activeChip ? activeChip.textContent.trim() : 'All';
+    const source = [...(category === 'All' ? allProducts : allProducts.filter(p => getCategory(p.name) === category))];
+    if (this.value.includes('Low')) source.sort((a,b) => a.price - b.price);
+    else if (this.value.includes('High')) source.sort((a,b) => b.price - a.price);
+    const grid = document.querySelector('.products-grid');
+    grid.innerHTML = source.map((p,i) => {
+      const img = IMGS[i % IMGS.length];
+      return `<div class="product-card" onclick="openProduct('${p.name.replace(/'/g,"\\'")}',' ${img}',${p.id},${p.price},${p.quantity},'Farmer')">
+        <div class="product-thumb"><img src="${img}" alt="${p.name}"/><span class="badge badge-green">${getCategory(p.name)}</span></div>
+        <div class="product-info">
+          <h4>${p.name}</h4>
+          <p class="product-meta">Rwanda &middot; ${p.quantity}kg available</p>
+          <div class="product-price">${Number(p.price).toLocaleString()} <span>RWF/kg</span></div>
+          <div class="product-footer"><span class="product-farmer">🌿 Farmer</span><span class="stars">★ 4.8</span></div>
+        </div></div>`;
+    }).join('');
   });
 });
 </script>

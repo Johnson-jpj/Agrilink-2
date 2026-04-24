@@ -612,7 +612,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
   <div class="auth-left-overlay"></div>
 
   <div>
-    <a href="index.html" class="auth-logo">
+    <a href="/index.html" class="auth-logo">
       <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=80&q=80" alt="logo"/>
       AgriLink <em style="color:var(--sage-light);font-style:italic">Rwanda</em>
     </a>
@@ -642,7 +642,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
 
 <div class="auth-right" style="overflow-y:auto">
   <h1>Create account</h1>
-  <p class="auth-sub">Already have an account? <a href="login.html">Sign in →</a></p>
+  <p class="auth-sub">Already have an account? <a href="/login.html">Sign in →</a></p>
 
   <!-- ROLE SELECTOR with photos -->
   <div class="form-group">
@@ -726,7 +726,7 @@ tr:hover td{background:rgba(245,240,232,0.5)}
     </label>
   </div>
 
-  <a href="dashboard.html" style="display:block">
+  <a href="/dashboard.html" style="display:block">
     <button class="btn btn-primary btn-lg btn-pulse" style="width:100%">Create My Account</button>
   </a>
 </div>
@@ -755,7 +755,7 @@ function checkStrength(val){
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  if (getToken()) window.location.href = 'dashboard.html';
+  if (getToken()) window.location.href = '/dashboard.html';
 
   const btn = document.querySelector('.btn-primary');
   const anchor = btn.closest('a');
@@ -792,7 +792,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setToken(loginData.token);
       setUser(loginData.user);
       showToast('Account created! Welcome to AgriLink.');
-      setTimeout(() => window.location.href = 'dashboard.html', 900);
+      setTimeout(() => window.location.href = '/dashboard.html', 900);
     } catch (err) {
       const msg = err.errors ? err.errors.map(e => e.msg).join(', ') : (err.message || 'Registration failed.');
       showToast(msg, 'error');
